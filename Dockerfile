@@ -9,7 +9,7 @@
 FROM ubuntu:26.04 AS os
 ARG TARGETARCH
 ENV DEBIAN_FRONTEND=noninteractive
-LABEL org.opencontainers.image.source=https://github.com/gear2000/ec2-memory-os
+LABEL org.opencontainers.image.source=https://github.com/config0/ec2-memory-os
 # linux-image-aws builds an initrd of its own in /boot. GRUB never loads it, so it is removed.
 # slim.sh takes out the drivers and the firmware that a memory OS on EC2 never uses.
 RUN --mount=type=bind,source=slim.sh,target=/slim.sh \

@@ -49,7 +49,7 @@ boot
 ```
 
 - Stage 0 is this memory OS, or an image built on top of it such as
-  [ec2-install-boot](https://github.com/gear2000/ec2-install-boot), which holds the logic.
+  [ec2-install-boot](https://github.com/config0/ec2-install-boot), which holds the logic.
 - Stage 1 is a small memory OS of the target system, which ec2-install-boot writes to disk 0. It enters
   stage 2, the OS on the disk labelled `TARGET_ROOT`, by switch root, or creates `/stage0.true` and reboots.
 - `kho=off`: the Ubuntu 26.04 AWS kernel reserves memory for kexec handover, sized from the initrd. That is
@@ -78,6 +78,6 @@ task test    # boots out/disk.raw in QEMU, once with stage0.true, and once witho
 - Not built: an AMI of this repository's own `disk.raw`.
 
 Writing stage 1 and stage 2 from OCI images, directed by S3, is in
-[ec2-install-boot](https://github.com/gear2000/ec2-install-boot).
+[ec2-install-boot](https://github.com/config0/ec2-install-boot).
 
 License: Apache License 2.0, see [LICENSE](LICENSE).

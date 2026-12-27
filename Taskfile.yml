@@ -15,6 +15,12 @@ tasks:
       - docker build -q -f Dockerfile.test -t ec2-memory-os-test .
       - docker run --rm --device /dev/kvm -e QEMU_MEM -v "{{.ROOT_DIR}}/out:/out:ro" ec2-memory-os-test
 
+  local-images:
+    desc: Build the OCI images of the memory OS and of the pack tool locally, with the tags ec2-install-boot uses
+    cmds:
+      - docker build --target os -t {{.IMAGE}}:latest .
+      - docker build --target pack -t {{.IMAGE}}:pack .
+
   push:
     desc: Push the OCI images of the memory OS, of the pack tool and of the boot files. Needs a docker login to Docker Hub
     requires:

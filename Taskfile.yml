@@ -10,10 +10,16 @@ tasks:
       - docker build --target boot --output type=local,dest=out .
 
   test:
-    desc: Boot out/disk.raw in QEMU, once with stage0.true and once without it and with stage 1 files
+    desc: Boot out/disk.raw in QEMU with no GRUB disk marker, then disk 1 and disk 2 stage 1 via options.cfg
     cmds:
       - docker build -q -f Dockerfile.test -t ec2-memory-os-test .
       - docker run --rm --device /dev/kvm -e QEMU_MEM -v "{{.ROOT_DIR}}/out:/out:ro" ec2-memory-os-test
+
+  local-images:
+    desc: Build the OCI images of the memory OS and of the pack tool locally, with the tags ec2-install-boot uses
+    cmds:
+      - docker build --target os -t {{.IMAGE}}:latest .
+      - docker build --target pack -t {{.IMAGE}}:pack .
 
   push:
     desc: Push the OCI images of the memory OS, of the pack tool and of the boot files. Needs a docker login to Docker Hub

@@ -3,7 +3,7 @@
 # usage: pack <rootfs> <out>
 #   <out>/vmlinuz      the kernel in <rootfs>/boot
 #   <out>/initrd.img   the whole of <rootfs>, except /boot
-#   <out>/disk.raw     Disk 0: GRUB, the two files as stage 0, and the flag stage0.true. No stage 1.
+#   <out>/disk.raw     Disk 0: GRUB, stage 0, and empty /disk1 and /disk2. No stage 1.
 set -euo pipefail
 os=$1 out=$2
 mkdir -p "$out"
@@ -19,7 +19,7 @@ mkdir -p /disk0/grub
 cp "$out/vmlinuz" /disk0/stage0-vmlinuz
 cp "$out/initrd.img" /disk0/stage0-initrd.img
 cp /grub/grub.cfg /disk0/grub/grub.cfg
-touch /disk0/stage0.true
+mkdir -p /disk0/disk1 /disk0/disk2
 truncate -s 2047M /part.img
 mkfs.ext4 -q -L BOOT_CTRL -O ^orphan_file,^metadata_csum_seed -d /disk0 /part.img
 truncate -s 2G "$out/disk.raw"
